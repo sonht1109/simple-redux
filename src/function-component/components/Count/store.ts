@@ -10,11 +10,11 @@ const countReducer: Reducer<typeof initState> = (
 ) => {
   switch (action.type) {
     case "increase": {
-      return { ...state, count: state.value + action.payload };
+      return { ...state, value: state.value + action.payload };
     }
 
     case "decrease": {
-      return { ...state, count: state.value - action.payload };
+      return { ...state, value: state.value - action.payload };
     }
 
     default: {

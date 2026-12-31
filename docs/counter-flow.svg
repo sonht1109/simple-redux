@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="452" viewBox="0 0 800 452" role="img" aria-labelledby="title description">
+  <title id="title">One click, two counters</title>
+  <desc id="description">Increase by 5 dispatches an action. The reducer adds 5 to 0. The store saves the result and notifies both views, which display 5.</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#e0dcea"/>
+    </pattern>
+    <g id="window" stroke="#302744" stroke-width="2">
+      <rect x="-52" y="3" width="104" height="79" rx="10" fill="#302744"/>
+      <rect x="-52" width="104" height="79" rx="10" fill="white"/>
+      <path d="M-52 19H52" fill="none"/>
+      <path d="M-41 10h1m7 0h1m7 0h1" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="452" rx="18" fill="#faf9ff"/>
+  <rect width="800" height="452" rx="18" fill="url(#dots)"/>
+  <g font-family="Arial, sans-serif" fill="#302744" text-anchor="middle">
+    <!-- Shared input -->
+    <rect x="43" y="41" width="192" height="54" rx="12" fill="#302744"/>
+    <rect x="43" y="36" width="192" height="54" rx="12" fill="#7044c1" stroke="#302744" stroke-width="2.5"/>
+    <text x="139" y="71" fill="white" font-size="22" font-weight="bold">Increase by 5</text>
+    <path d="M199 78l11 34 6-11 10 11 6-5-10-11 12-4z" fill="white" stroke="#302744" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M260 63H504" stroke="#7044c1" stroke-width="3"/>
+    <path d="M501 55l13 8-13 8z" fill="#7044c1"/>
+    <text x="386" y="48" fill="#6234ad" font-family="monospace" font-size="19" font-weight="bold">dispatch(action)</text>
+    <rect x="526" y="28" width="232" height="70" rx="13" fill="#eee6ff" stroke="#302744" stroke-width="2.5"/>
+    <text x="642" y="57" font-family="monospace" font-size="21" font-weight="bold">countReducer</text>
+    <text x="642" y="84" font-size="22">0 + 5 = 5</text>
+
+    <!-- The store saves one result and notifies both subscribers. -->
+    <path d="M642 99v15q0 12-12 12H412q-12 0-12 12v13" stroke="#574b70" stroke-width="2.5" fill="none"/>
+    <path d="M393 146h14l-7 10z" fill="#574b70"/>
+    <g transform="translate(400 160)">
+      <rect x="-226" width="452" height="88" rx="14" fill="#e0f8f1" stroke="#148069" stroke-width="2"/>
+      <text y="33" font-weight="bold" font-size="23" fill="#086452">Shared store</text>
+      <text y="66" font-family="monospace" font-size="22">{ count: { <tspan font-weight="bold" fill="#086452">value: 5</tspan> } }</text>
+      <path d="M0 89v50m-180 31v-19q0-12 12-12H168q12 0 12 12v19" fill="none" stroke="#574b70" stroke-width="2.5"/>
+      <path d="M-187 164h14l-7 10zm360 0h14l-7 10z" fill="#574b70"/>
+      <rect x="-167" y="98" width="334" height="32" fill="#faf9ff" rx="6"/>
+      <text y="121" font-size="21" font-weight="bold">Notifies both subscribers</text>
+      <use xlink:href="#window" x="-180" y="180"/>
+      <use xlink:href="#window" x="180" y="180"/>
+      <g font-size="40" font-weight="bold" fill="#086452">
+        <text x="-180" y="243">5</text>
+        <text x="180" y="243">5</text>
+      </g>
+      <text y="215" font-size="19">Both views read</text>
+      <text y="241" font-family="monospace" font-size="21" font-weight="bold">state.count.value</text>
+    </g>
+  </g>
+</svg>
